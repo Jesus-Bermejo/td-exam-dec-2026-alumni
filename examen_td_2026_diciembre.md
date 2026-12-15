@@ -72,7 +72,7 @@ B) Shared VPC
 C) Cloud Storage  
 D) Cloud SQL  
 
-**Respuestas correctas:** A
+**Respuestas correctas:** A, B
 
 ---
 
