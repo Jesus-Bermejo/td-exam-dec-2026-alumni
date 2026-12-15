@@ -5,7 +5,7 @@ metadata:
   labels:
     app: redis
 spec:
-  serviceName: [placeholder]
+  serviceName: redis-hl-svc
   replicas: 2
   selector:
     matchLabels:
@@ -41,16 +41,16 @@ spec:
                   --protected-mode no
               else
                 echo "[INIT] Role: REPLICA (Secondary - Read Only)"
-                echo "[INIT] Waiting for master (redis-0.redis-hl-svc) to accept connections..."
-                until redis-cli -h redis-0.redis-hl-svc -p 6379 -a "${REDIS_PASSWORD}" ping 2>/dev/null | grep -q PONG; do
+                echo "[INIT] Waiting for master (redis-0.redis-hl-svc.default.svc.cluster.local) to accept connections..."
+                until redis-cli -h redis-0.redis-hl-svc.default.svc.cluster.local -p 6379 -a "${REDIS_PASSWORD}" ping 2>/dev/null | grep -q PONG; do
                   echo "[INIT] Master is not ready yet. Retrying in 2 seconds..."
                   sleep 2
                 done
-                echo "[INIT] Master reachable! Starting replica of redis-0.redis-hl-svc:6379..."
+                echo "[INIT] Master reachable! Starting replica of redis-0.redis-hl-svc.default.svc.cluster.local:6379..."
                 exec redis-server \
                   --requirepass "${REDIS_PASSWORD}" \
                   --masterauth "${REDIS_PASSWORD}" \
-                  --replicaof redis-0.redis-hl-svc 6379 \
+                  --replicaof redis-0.redis-hl-svc.default.svc.cluster.local 6379 \
                   --dir /data \
                   --protected-mode no
               fi
